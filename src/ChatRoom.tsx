@@ -40,16 +40,16 @@ export function ChatRoom({
   return (
     <div className="flex h-[calc(100vh-8rem)] flex-col">
       {/* 채팅방 헤더 */}
-      <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
+      <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
         <button
           onClick={onBack}
-          className="rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100"
+          className="rounded-full p-1.5 text-slate-600 transition hover:bg-slate-100"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="flex items-center gap-2">
-          <Users className="h-4 w-4 text-teal-500" />
-          <span className="text-sm font-semibold text-slate-800">채팅방</span>
+          <Users className="h-4 w-4 text-primary-600" />
+          <span className="text-sm font-semibold text-slate-900">채팅방</span>
         </div>
       </div>
 
@@ -57,7 +57,7 @@ export function ChatRoom({
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto py-4">
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500">
               아직 메시지가 없어요. 첫 인사를 남겨보세요!
             </p>
           </div>
@@ -76,20 +76,20 @@ export function ChatRoom({
                   referrerPolicy="no-referrer"
                 />
                 <div className={`max-w-[70%] ${isMine ? "items-end" : "items-start"} flex flex-col`}>
-                  <span className="mb-0.5 text-xs font-medium text-slate-500">
+                  <span className="mb-0.5 text-xs font-medium text-slate-600">
                     {m.userName}
                   </span>
                   <div
                     className={`rounded-2xl px-3 py-2 text-sm ${
                       isMine
-                        ? "bg-teal-600 text-white"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-primary-600 text-white"
+                        : "bg-slate-100 text-slate-800"
                     }`}
                   >
                     {m.text}
                   </div>
                   <div className={`mt-0.5 flex items-center gap-2 ${isMine ? "flex-row-reverse" : ""}`}>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-500">
                       {formatRelative(m.createdAt)}
                     </span>
                     {isMine && (
@@ -110,25 +110,25 @@ export function ChatRoom({
 
       {/* 입력창 */}
       {user ? (
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-slate-200 pt-3">
+        <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-slate-100 pt-3">
           <input
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="메시지 입력…"
             maxLength={500}
-            className="flex-1 rounded-full border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-100"
+            className="flex-1 rounded-full border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
           />
           <button
             type="submit"
             disabled={!text.trim()}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-600 text-white transition hover:bg-teal-700 disabled:opacity-40"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white transition hover:bg-primary-700 disabled:opacity-40"
           >
             <Send className="h-4 w-4" />
           </button>
         </form>
       ) : (
-        <p className="border-t border-slate-200 pt-3 text-center text-xs text-slate-400">
+        <p className="border-t border-slate-100 pt-3 text-center text-xs text-slate-500">
           로그인 후 채팅에 참여할 수 있습니다
         </p>
       )}

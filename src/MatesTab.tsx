@@ -31,7 +31,7 @@ export function MatesTab() {
       <MatePostForm />
 
       {!user && (
-        <div className="rounded-2xl border border-sky-100 bg-sky-50 px-4 py-3 text-center text-sm text-sky-700">
+        <div className="rounded-2xl border border-primary-100 bg-primary-50 px-4 py-3 text-center text-sm text-primary-700">
           로그인하면 모집글 상세 조회, 작성, 참가 신청, 채팅이 가능해요
         </div>
       )}
@@ -44,7 +44,7 @@ export function MatesTab() {
         </div>
       ) : posts.length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-slate-200 py-16 text-center">
-          <p className="text-sm text-slate-400">아직 등록된 모집글이 없어요</p>
+          <p className="text-sm text-slate-500">아직 등록된 모집글이 없어요</p>
         </div>
       ) : (
         posts.map((p) => (

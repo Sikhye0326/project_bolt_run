@@ -40,8 +40,8 @@ export function MateDetail({
   if (!post) {
     return (
       <div className="py-16 text-center">
-        <p className="text-sm text-slate-400">게시글을 찾을 수 없어요</p>
-        <button onClick={onBack} className="mt-3 text-sm text-teal-600">
+        <p className="text-sm text-slate-500">게시글을 찾을 수 없어요</p>
+        <button onClick={onBack} className="mt-3 text-sm text-primary-600">
           목록으로 돌아가기
         </button>
       </div>
@@ -65,29 +65,29 @@ export function MateDetail({
     <div className="space-y-4">
       <button
         onClick={onBack}
-        className="flex items-center gap-1.5 text-sm text-slate-500 transition hover:text-slate-800"
+        className="flex items-center gap-1.5 text-sm text-slate-600 transition hover:text-slate-900"
       >
         <ArrowLeft className="h-4 w-4" />
         목록으로
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
         {/* 작성자 */}
         <div className="flex items-center gap-3">
           <img
             src={post.userPhoto}
             alt={post.userName}
-            className="h-10 w-10 rounded-full object-cover ring-2 ring-slate-100"
+            className="h-10 w-10 rounded-full object-cover ring-2 ring-primary-100"
             referrerPolicy="no-referrer"
           />
           <div>
-            <p className="text-sm font-semibold text-slate-800">{post.userName}</p>
-            <p className="text-xs text-slate-400">{formatRelative(post.createdAt)}</p>
+            <p className="text-sm font-semibold text-slate-900">{post.userName}</p>
+            <p className="text-xs text-slate-500">{formatRelative(post.createdAt)}</p>
           </div>
         </div>
 
         {/* 제목 */}
-        <h2 className="mt-4 text-xl font-bold text-slate-800">{post.title}</h2>
+        <h2 className="mt-4 text-xl font-bold text-slate-900">{post.title}</h2>
 
         {/* 정보 그리드 */}
         <div className="mt-4 grid grid-cols-2 gap-3">
@@ -98,9 +98,9 @@ export function MateDetail({
         </div>
 
         {/* 모집 인원 */}
-        <div className="mt-3 flex items-center gap-2 rounded-xl bg-teal-50 px-4 py-3">
-          <Users className="h-5 w-5 text-teal-600" />
-          <span className="text-sm font-medium text-teal-700">
+        <div className="mt-3 flex items-center gap-2 rounded-xl bg-primary-50 px-4 py-3">
+          <Users className="h-5 w-5 text-primary-600" />
+          <span className="text-sm font-medium text-primary-700">
             모집 인원: {post.capacity}명
           </span>
         </div>
@@ -108,7 +108,7 @@ export function MateDetail({
         {/* 상세 설명 */}
         {post.description && (
           <div className="mt-4">
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600">
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
               {post.description}
             </p>
           </div>
@@ -123,8 +123,8 @@ export function MateDetail({
               onClick={handleApply}
               className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition ${
                 post.appliedByMe
-                  ? "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  : "bg-teal-600 text-white hover:bg-teal-700"
+                  ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-primary-600 text-white hover:bg-primary-700"
               }`}
             >
               <Check className="h-4 w-4" />
@@ -133,14 +133,14 @@ export function MateDetail({
           )}
           <button
             onClick={() => setShowChat(true)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
           >
             <MessageCircle className="h-4 w-4" />
             채팅방 입장
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-sky-100 bg-sky-50 px-4 py-3 text-center text-sm text-sky-700">
+        <div className="rounded-2xl border border-primary-100 bg-primary-50 px-4 py-3 text-center text-sm text-primary-700">
           로그인하면 참가 신청과 채팅방을 이용할 수 있어요
         </div>
       )}
@@ -159,10 +159,10 @@ function InfoChip({
 }) {
   return (
     <div className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
-      <span className="text-slate-400">{icon}</span>
+      <span className="text-slate-500">{icon}</span>
       <div>
-        <p className="text-[10px] font-medium text-slate-400">{label}</p>
-        <p className="text-sm font-semibold text-slate-700">{value}</p>
+        <p className="text-[10px] font-medium text-slate-500">{label}</p>
+        <p className="text-sm font-semibold text-slate-800">{value}</p>
       </div>
     </div>
   );

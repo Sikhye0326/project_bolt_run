@@ -12,9 +12,9 @@ export function MatePostCard({
   return (
     <button
       onClick={onClick}
-      className="group flex w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-200 hover:shadow-md"
+      className="group flex w-full items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 text-left shadow-sm transition hover:border-primary-200 hover:shadow-md"
     >
-      <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white">
+      <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 text-white">
         <span className="text-lg font-bold leading-none">
           {post.date ? new Date(post.date).getDate() : "-"}
         </span>
@@ -26,7 +26,7 @@ export function MatePostCard({
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-slate-800">
+        <p className="truncate text-sm font-semibold text-slate-900">
           {post.title}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
@@ -41,7 +41,7 @@ export function MatePostCard({
           </span>
         </div>
         <div className="mt-1.5 flex items-center gap-3">
-          <span className="flex items-center gap-1 text-xs font-medium text-teal-600">
+          <span className="flex items-center gap-1 text-xs font-medium text-primary-600">
             <Users className="h-3.5 w-3.5" />
             {post.applicantCount} / {post.capacity}명
           </span>
@@ -51,7 +51,7 @@ export function MatePostCard({
         </div>
       </div>
 
-      <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-teal-500" />
+      <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-primary-600" />
     </button>
   );
 }

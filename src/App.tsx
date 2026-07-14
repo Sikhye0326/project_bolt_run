@@ -11,7 +11,7 @@ function AppContent() {
   const [tab, setTab] = useState<Tab>("records");
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-25">
       <Header />
 
       <main className="mx-auto max-w-3xl px-4 py-6 pb-24">
@@ -19,7 +19,7 @@ function AppContent() {
       </main>
 
       {/* 하단 탭바 */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/90 backdrop-blur-lg">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-100 bg-white/90 backdrop-blur-lg">
         <div className="mx-auto flex max-w-3xl">
           <TabButton
             active={tab === "records"}
@@ -54,13 +54,13 @@ function TabButton({
     <button
       onClick={onClick}
       className={`flex flex-1 flex-col items-center gap-1 py-3 transition ${
-        active ? "text-emerald-600" : "text-slate-400 hover:text-slate-600"
+        active ? "text-primary-600" : "text-slate-400 hover:text-slate-600"
       }`}
     >
       {icon}
       <span className="text-xs font-medium">{label}</span>
       {active && (
-        <span className="absolute bottom-0 h-0.5 w-12 rounded-full bg-emerald-500" />
+        <span className="absolute bottom-0 h-0.5 w-12 rounded-full bg-primary-600" />
       )}
     </button>
   );
